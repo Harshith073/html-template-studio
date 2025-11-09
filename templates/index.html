@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Template Studio - Offline Editor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1>HTML Template Studio</h1>
+                <span class="subtitle">Offline Visual Editor</span>
+            </div>
+            <div class="header-actions">
+                <button id="newBtn" class="btn btn-secondary">New</button>
+                <button id="saveBtn" class="btn btn-primary">Save Template</button>
+                <button id="loadBtn" class="btn btn-secondary">Load Template</button>
+                <button id="exportBtn" class="btn btn-success">Export HTML</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Left Sidebar - Components Library -->
+            <aside class="sidebar sidebar-left">
+                <h2>Components</h2>
+                <div class="components-panel">
+                    <div class="component-category">
+                        <h3>Layout</h3>
+                        <div class="component-list">
+                            <div class="component-item" draggable="true" data-type="container">
+                                <span class="component-icon">📦</span>
+                                <span>Container</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="row">
+                                <span class="component-icon">➖</span>
+                                <span>Row</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="column">
+                                <span class="component-icon">▌</span>
+                                <span>Column</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="section">
+                                <span class="component-icon">📄</span>
+                                <span>Section</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="component-category">
+                        <h3>Navigation</h3>
+                        <div class="component-list">
+                            <div class="component-item" draggable="true" data-type="navbar">
+                                <span class="component-icon">🧭</span>
+                                <span>Navbar</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="menu">
+                                <span class="component-icon">☰</span>
+                                <span>Menu</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="breadcrumb">
+                                <span class="component-icon">🔗</span>
+                                <span>Breadcrumb</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="component-category">
+                        <h3>Content</h3>
+                        <div class="component-list">
+                            <div class="component-item" draggable="true" data-type="header">
+                                <span class="component-icon">H1</span>
+                                <span>Header</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="paragraph">
+                                <span class="component-icon">¶</span>
+                                <span>Paragraph</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="image">
+                                <span class="component-icon">🖼️</span>
+                                <span>Image</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="card">
+                                <span class="component-icon">🎴</span>
+                                <span>Card</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="component-category">
+                        <h3>Forms</h3>
+                        <div class="component-list">
+                            <div class="component-item" draggable="true" data-type="button">
+                                <span class="component-icon">🔘</span>
+                                <span>Button</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="input">
+                                <span class="component-icon">📝</span>
+                                <span>Input</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="form">
+                                <span class="component-icon">📋</span>
+                                <span>Form</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="component-category">
+                        <h3>Other</h3>
+                        <div class="component-list">
+                            <div class="component-item" draggable="true" data-type="footer">
+                                <span class="component-icon">⬇️</span>
+                                <span>Footer</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="divider">
+                                <span class="component-icon">━</span>
+                                <span>Divider</span>
+                            </div>
+                            <div class="component-item" draggable="true" data-type="hero">
+                                <span class="component-icon">🎯</span>
+                                <span>Hero Section</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Center - Canvas/Preview -->
+            <main class="canvas-area">
+                <div class="canvas-toolbar">
+                    <div class="view-toggle">
+                        <button id="designViewBtn" class="btn-toggle active">Design</button>
+                        <button id="previewViewBtn" class="btn-toggle">Preview</button>
+                        <button id="codeViewBtn" class="btn-toggle">Code</button>
+                    </div>
+                    <div class="canvas-info">
+                        <span id="elementCount">0 elements</span>
+                    </div>
+                </div>
+
+                <div class="canvas-wrapper">
+                    <!-- Design View -->
+                    <div id="designView" class="canvas active">
+                        <div id="dropZone" class="drop-zone">
+                            <div class="drop-zone-placeholder">
+                                <p>Drag components here to start building your template</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview View -->
+                    <div id="previewView" class="canvas">
+                        <iframe id="previewFrame" frameborder="0"></iframe>
+                    </div>
+
+                    <!-- Code View -->
+                    <div id="codeView" class="canvas">
+                        <div class="code-display">
+                            <h3>HTML</h3>
+                            <pre id="htmlCode"><code></code></pre>
+                        </div>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Right Sidebar - Properties/CSS Editor -->
+            <aside class="sidebar sidebar-right">
+                <div class="properties-panel">
+                    <h2>Properties</h2>
+                    <div id="propertiesContent" class="properties-content">
+                        <p class="no-selection">Select an element to edit its properties</p>
+                    </div>
+                </div>
+
+                <div class="css-panel">
+                    <h2>Custom CSS</h2>
+                    <textarea id="customCss" placeholder="Add your custom CSS here..."></textarea>
+                    <button id="applyCssBtn" class="btn btn-primary btn-block">Apply CSS</button>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Save Template Modal -->
+    <div id="saveModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Save Template</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <label for="templateName">Template Name:</label>
+                <input type="text" id="templateName" placeholder="Enter template name" />
+                <div class="modal-actions">
+                    <button id="confirmSaveBtn" class="btn btn-primary">Save</button>
+                    <button class="btn btn-secondary close">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Template Modal -->
+    <div id="loadModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Load Template</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="templateList" class="template-list">
+                    <p>Loading templates...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="{{ url_for('static', filename='js/components.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
